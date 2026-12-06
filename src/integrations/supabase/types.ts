@@ -24,6 +24,7 @@ export type Database = {
           recipient: string
           source_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor: string
@@ -53,6 +54,7 @@ export type Database = {
           link: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -78,7 +80,7 @@ export type Database = {
           author_rank: string
           code: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           description: string
           file_name: string | null
           file_path: string | null
@@ -87,13 +89,14 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string
           author_is_owner?: boolean
           author_rank?: string
           code?: string
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           description?: string
           file_name?: string | null
           file_path?: string | null
@@ -108,7 +111,7 @@ export type Database = {
           author_rank?: string
           code?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           description?: string
           file_name?: string | null
           file_path?: string | null
@@ -127,6 +130,7 @@ export type Database = {
           requester: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           addressee: string
           created_at?: string
@@ -156,6 +160,7 @@ export type Database = {
           sticker: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           author_is_owner?: boolean
@@ -194,6 +199,7 @@ export type Database = {
           sender_name: string
           sender_rank: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -228,6 +234,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           author_rank?: string
@@ -264,6 +271,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -295,6 +303,7 @@ export type Database = {
           username: string
           username_changed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -316,6 +325,7 @@ export type Database = {
           item: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -338,6 +348,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -367,21 +378,22 @@ export type Database = {
           created_at: string
           id: string
           name: string
-          pixels: Json
+          pixels: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           name: string
-          pixels: Json
+          pixels: NonNullable<Json>
           user_id?: string
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
-          pixels?: Json
+          pixels?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -392,6 +404,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -414,6 +427,7 @@ export type Database = {
           streak_day: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge?: string
           coins?: number
@@ -463,7 +477,7 @@ export type Database = {
         Returns: boolean
       }
       heartbeat: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           badge: string
           coins: number
@@ -482,7 +496,7 @@ export type Database = {
       }
       make_username: { Args: { _email: string; _uid: string }; Returns: string }
       online_players: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           badge: string
           name_color: string
