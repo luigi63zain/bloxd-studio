@@ -59,7 +59,7 @@ export function ForgeCreate({ onClose, onCreated }: { onClose: () => void; onCre
         const { error } = await supabase.storage.from('forge-files').upload(path, file);
         if (error) throw error;
       }
-      const { error } = await supabase.from('forge_posts').insert({ title: title.trim(), author: profile?.username ?? (author.trim() || 'anonymous'), description: description.trim(), kind, code: output, data: data as Json, file_path: path, file_name: file?.name ?? null });
+      const { error } = await supabase.from('forge_posts').insert({ title: title.trim(), author: profile?.username ?? (author.trim() || 'anonymous'), description: description.trim(), kind, code: output, data: data as NonNullable<Json>, file_path: path, file_name: file?.name ?? null });
       if (error) throw error;
       toast.success('Shared to the Forge!'); onCreated(); onClose();
     } catch(error) {
