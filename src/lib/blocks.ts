@@ -1,4 +1,5 @@
 import { withCodeCredit } from "./code-credit";
+import { API_CALLBACKS, API_FUNCTIONS } from "./api-catalog";
 
 export type Category = "event" | "world" | "player" | "logic" | "math";
 
@@ -207,6 +208,25 @@ export const BLOCKS: BlockDef[] = [
     parts: ["broadcast value of", { key: "k", kind: "text", default: "score" }],
     gen: (v) => { const k = (v.k || "x").replace(/\W/g, "_"); return `api.broadcastMessage("${k}: " + ${k});\n`; } },
 ];
+
+/* Every callback and api function from the docs; params are raw JS expressions. */
+const hatNames = new Set(BLOCKS.filter((b) => b.shape === "hat").map((b) => b.gen({}, "").split(" ")[0]));
+for (const [name, params] of API_CALLBACKS) {
+  if (hatNames.has(name)) continue;
+  BLOCKS.push({ type: `cb_${name}`, category: "event", shape: "hat", parts: [`when ${name}`],
+    gen: (_v, i) => `${name} = (${params.join(", ")}) => {\n${i}}` });
+}
+for (const [name, params] of API_FUNCTIONS) {
+  const fields: Field[] = params.map(([key, def]) => ({ key, kind: "text", default: def }));
+  const parts: (string | Field)[] = [`api.${name}`];
+  fields.forEach((f) => parts.push(f.key, f));
+  BLOCKS.push({ type: `api_${name}`, category: params[0]?.[0] === "playerId" ? "player" : "world", shape: "stack", parts,
+    gen: (v) => {
+      const args = fields.map((f) => (v[f.key] ?? "").trim() || "undefined");
+      while (args.length && args[args.length - 1] === "undefined") args.pop();
+      return `api.${name}(${args.join(", ")});\n`;
+    } });
+}
 
 export const DEF = Object.fromEntries(BLOCKS.map((b) => [b.type, b]));
 export const CATEGORIES: Category[] = ["event", "world", "player", "logic", "math"];
