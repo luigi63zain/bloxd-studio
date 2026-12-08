@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Glows, SiteHeader } from "@/components/SiteHeader";
 import { ShareButton } from "@/components/ShareDialog";
+import { EditorHelp } from "@/components/EditorHelp";
+import { createTutorialProject } from "@/lib/editor-help";
 import { BLOCKS, CATEGORIES, DEF, generate, makeNode, type Category, type Node } from "@/lib/blocks";
 
 export const Route = createFileRoute("/editor")({
@@ -10,9 +12,9 @@ export const Route = createFileRoute("/editor")({
   head: () => ({
     meta: [
       { title: "Block Editor — BloxdStudio" },
-      { name: "description", content: "Stack puzzle-piece blocks to generate bloxd.io code. Copy it, export it, share it." },
+      { name: "description", content: "Learn bloxd.io coding with tutorials, canvas-aware guides and puzzle-piece blocks. Copy, export and share your code." },
       { property: "og:title", content: "Block Editor — BloxdStudio" },
-      { property: "og:description", content: "Visual block coding for bloxd.io with copy, export and import." },
+      { property: "og:description", content: "Visual bloxd.io coding with step-by-step tutorials, block guides, copy, export and import." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -136,6 +138,13 @@ function Editor() {
     } catch { toast.error("That file isn't a BloxdStudio project"); }
     if (fileRef.current) fileRef.current.value = "";
   };
+  const loadTutorial = (id: string) => {
+    const project = createTutorialProject(id);
+    if (!project) return;
+    setName(project.name);
+    setScripts(project.scripts);
+    toast.success("Tutorial loaded — follow the steps and make it yours");
+  };
 
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -153,8 +162,9 @@ function Editor() {
                 <div className="text-[11px] text-steel">{count(scripts)} blocks · autosaved</div>
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <input ref={fileRef} type="file" accept=".bxs,.json" hidden onChange={(e) => importFile(e.target.files?.[0])} />
+              <EditorHelp scripts={scripts} onLoadTutorial={loadTutorial} />
               <button onClick={() => fileRef.current?.click()} className="btn-ghost rounded-lg px-3 py-2 text-xs">Import file</button>
               <button onClick={exportFile} className="btn-ghost rounded-lg px-3 py-2 text-xs">Export file</button>
               <ShareButton kind="code" defaultTitle={name} data={{ app: "BloxdStudio", version: 1, name, scripts }} code={code} />

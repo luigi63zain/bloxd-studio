@@ -1,10 +1,12 @@
 import bob from "@/assets/bob_emoji.png.asset.json";
+import bobcomparison from "@/assets/bobcomparison.png.asset.json";
 import draugr from "@/assets/draugr_knight.png.asset.json";
 
 /* Custom emojis usable as :code: in posts, comments and chat. Add new ones here. */
 export const CUSTOM_EMOJIS: Record<string, { label: string; url: string }> = {
   draugrknight: { label: "Draugr Knight", url: draugr.url },
   bob: { label: "Bob", url: bob.url },
+  bobcomparison: { label: "Bob comparison", url: bobcomparison.url },
 };
 
 export function EmojiImg({ code, size = 20 }: { code: string; size?: number }) {
