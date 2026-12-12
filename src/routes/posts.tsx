@@ -3,6 +3,7 @@ import { Glows, SiteHeader } from "@/components/SiteHeader";
 import { HubPosts } from "@/components/HubPosts";
 
 export const Route = createFileRoute("/posts")({
+  validateSearch: (search: Record<string, unknown>): { post?: string } => typeof search["post"] === "string" ? { post: search["post"] } : {},
   staticData: { sitemap: true },
   head: () => ({
     meta: [
@@ -18,13 +19,14 @@ export const Route = createFileRoute("/posts")({
 });
 
 function PostsPage() {
+  const { post } = Route.useSearch();
   return (
     <div className="relative min-h-screen overflow-hidden">
       <Glows />
       <div className="relative mx-auto max-w-[900px] px-5 py-6 sm:px-8">
         <SiteHeader />
         <h1 className="sr-only">Community posts</h1>
-        <HubPosts limit={100} title="Posts" />
+        <HubPosts limit={100} title="Posts" {...(post ? { postId: post } : {})} />
       </div>
     </div>
   );

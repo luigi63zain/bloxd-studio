@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as EditorRouteImport } from './routes/editor'
 import { Route as ForgeRouteImport } from './routes/forge'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as RoadsRouteImport } from './routes/roads'
@@ -23,6 +24,7 @@ import { Route as SchematicRouteImport } from './routes/schematic'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StickersRouteImport } from './routes/stickers'
+import { Route as ProfileUserIdRouteImport } from './routes/profile.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +59,11 @@ const EditorRoute = EditorRouteImport.update({
 const ForgeRoute = ForgeRouteImport.update({
   id: '/forge',
   path: '/forge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PhotosRoute = PhotosRouteImport.update({
@@ -94,6 +101,11 @@ const StickersRoute = StickersRouteImport.update({
   path: '/stickers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileUserIdRoute = ProfileUserIdRouteImport.update({
+  id: '/profile/$userId',
+  path: '/profile/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/editor': typeof EditorRoute
   '/forge': typeof ForgeRoute
+  '/notifications': typeof NotificationsRoute
   '/photos': typeof PhotosRoute
   '/posts': typeof PostsRoute
   '/roads': typeof RoadsRoute
@@ -110,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stickers': typeof StickersRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -119,6 +133,7 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/editor': typeof EditorRoute
   '/forge': typeof ForgeRoute
+  '/notifications': typeof NotificationsRoute
   '/photos': typeof PhotosRoute
   '/posts': typeof PostsRoute
   '/roads': typeof RoadsRoute
@@ -126,6 +141,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stickers': typeof StickersRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,6 +152,7 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/editor': typeof EditorRoute
   '/forge': typeof ForgeRoute
+  '/notifications': typeof NotificationsRoute
   '/photos': typeof PhotosRoute
   '/posts': typeof PostsRoute
   '/roads': typeof RoadsRoute
@@ -143,6 +160,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stickers': typeof StickersRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -154,6 +172,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/editor'
     | '/forge'
+    | '/notifications'
     | '/photos'
     | '/posts'
     | '/roads'
@@ -161,6 +180,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/stickers'
+    | '/profile/$userId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -170,6 +190,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/editor'
     | '/forge'
+    | '/notifications'
     | '/photos'
     | '/posts'
     | '/roads'
@@ -177,6 +198,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/stickers'
+    | '/profile/$userId'
   id:
     | '__root__'
     | '/'
@@ -186,6 +208,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/editor'
     | '/forge'
+    | '/notifications'
     | '/photos'
     | '/posts'
     | '/roads'
@@ -193,6 +216,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/stickers'
+    | '/profile/$userId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -203,6 +227,7 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   EditorRoute: typeof EditorRoute
   ForgeRoute: typeof ForgeRoute
+  NotificationsRoute: typeof NotificationsRoute
   PhotosRoute: typeof PhotosRoute
   PostsRoute: typeof PostsRoute
   RoadsRoute: typeof RoadsRoute
@@ -210,6 +235,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StickersRoute: typeof StickersRoute
+  ProfileUserIdRoute: typeof ProfileUserIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -263,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/photos': {
       id: '/photos'
       path: '/photos'
@@ -312,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StickersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/$userId': {
+      id: '/profile/$userId'
+      path: '/profile/$userId'
+      fullPath: '/profile/$userId'
+      preLoaderRoute: typeof ProfileUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -323,6 +363,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   EditorRoute: EditorRoute,
   ForgeRoute: ForgeRoute,
+  NotificationsRoute: NotificationsRoute,
   PhotosRoute: PhotosRoute,
   PostsRoute: PostsRoute,
   RoadsRoute: RoadsRoute,
@@ -330,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StickersRoute: StickersRoute,
+  ProfileUserIdRoute: ProfileUserIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

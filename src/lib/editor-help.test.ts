@@ -11,8 +11,8 @@ function visit(nodes: Node[], check: (node: Node) => void) {
 }
 
 describe("block editor tutorials and guides", () => {
-  test("all four tutorials load known blocks and generate runnable script shapes", () => {
-    assert.equal(TUTORIALS.length, 4);
+  test("all tutorials load known blocks and generate runnable script shapes", () => {
+    assert.equal(TUTORIALS.length, 7);
     for (const tutorial of TUTORIALS) {
       const project = createTutorialProject(tutorial.id);
       assert.ok(project, tutorial.id);
@@ -55,5 +55,20 @@ describe("block editor tutorials and guides", () => {
     const code = generate(project.scripts);
     assert.ok(code.includes('"Block of Gold"'));
     assert.ok(!code.includes('"Gold Block"'));
+  });
+  test("advanced trading checks inventory before consuming and rewarding", () => {
+    const code = generate(createTutorialProject("diamond-trade")!.scripts);
+    assert.ok(code.includes('if (api.hasItem(playerId, "Diamond"))'));
+    assert.ok(code.indexOf('api.removeItemName') < code.indexOf('api.giveItem'));
+  });
+  test("rally loops over lobby players and announces once after the loop", () => {
+    const code = generate(createTutorialProject("team-rally")!.scripts);
+    assert.ok(code.includes('for (const playerId of api.getPlayerIds())'));
+    assert.equal(code.split('api.broadcastMessage').length, 2);
+  });
+  test("staircase places eight steps using the loop counter", () => {
+    const code = generate(createTutorialProject("staircase-loop")!.scripts);
+    assert.ok(code.includes('i < 8'));
+    assert.ok(code.includes('api.setBlock(i, 20 + i, 0, "Stone")'));
   });
 });

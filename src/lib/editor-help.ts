@@ -5,7 +5,7 @@ export type Tutorial = {
   id: string;
   title: string;
   description: string;
-  level: "Beginner" | "Next step";
+  level: "Beginner" | "Next step" | "Advanced";
   projectName: string;
   steps: string[];
   build: () => Node[];
@@ -84,6 +84,51 @@ export const TUTORIALS: Tutorial[] = [
     ])],
   },
 ];
+
+TUTORIALS.push(
+  {
+    id: "diamond-trade", title: "Build a diamond trading command", level: "Advanced",
+    description: "Combine a chat command, an inventory check and a one-diamond trade.", projectName: "diamond_trade",
+    steps: [
+      "Start with when player chats and nest if message is !trade inside it.",
+      "Inside the command, add if player has item and enter Diamond. The trade only runs when the player has a diamond.",
+      "Inside that check, take one Diamond, give one Diamond Sword, then send Trade complete! Keep the take block before the give block.",
+      "Copy to World Code (F8). Test !trade with no diamonds, then with one diamond. Each successful trade consumes one diamond.",
+      "Challenge: change both the required item and reward. Keep the item check and take-item name identical.",
+    ],
+    build: () => [block("onChat", {}, [block("ifChat", { m: "!trade" }, [block("ifHas", { i: "Diamond" }, [
+      block("removeItem", { i: "Diamond", a: "1" }), block("give", { i: "Diamond Sword", a: "1" }), block("say", { m: "Trade complete!" }),
+    ])])])],
+  },
+  {
+    id: "team-rally", title: "Rally everyone with one command", level: "Advanced",
+    description: "Use a nested player loop to teleport and equip everyone in the lobby.", projectName: "team_rally",
+    steps: [
+      "Nest if message is !rally inside when player chats.",
+      "Put for every player inside that condition. Its playerId represents each player in turn, not only the person who typed the command.",
+      "Inside the loop, teleport to 0, 20, 0, give three Apples, and send Ready for the team challenge! Choose safe coordinates first.",
+      "Outside the loop but inside the command, broadcast Team assembled! so the announcement runs once.",
+      "Test in World Code (F8) with a friend. This example lets any player rally everyone and gives items on every use; only use it in a trusted test world.",
+    ],
+    build: () => [block("onChat", {}, [block("ifChat", { m: "!rally" }, [block("forAll", {}, [
+      block("tp", { x: "0", y: "20", z: "0" }), block("give", { i: "Apple", a: "3" }), block("say", { m: "Ready for the team challenge!" }),
+    ]), block("broadcast", { m: "Team assembled!" })])])],
+  },
+  {
+    id: "staircase-loop", title: "Generate a staircase with a loop", level: "Advanced",
+    description: "Use the loop counter in coordinates to build eight rising steps.", projectName: "staircase_loop",
+    steps: [
+      "Start with when player chats and if message is !stairs. This changes world blocks: use a spare test area.",
+      "Nest repeat 8 times inside the command. The counter i runs from 0 to 7.",
+      "Inside repeat, set block Stone at x i, y 20 + i, z 0. Number boxes accept expressions, so every repeat places the next step higher.",
+      "After repeat, send Staircase ready! Keep that message outside the loop so it appears only once.",
+      "Copy to World Code (F8) and type !stairs. Check steps from (0,20,0) to (7,27,0). Challenge: change the base coordinates or material.",
+    ],
+    build: () => [block("onChat", {}, [block("ifChat", { m: "!stairs" }, [block("repeat", { t: "8" }, [
+      block("setBlock", { b: "Stone", x: "i", y: "20 + i", z: "0" }),
+    ]), block("say", { m: "Staircase ready!" })])])],
+  },
+);
 
 export function createTutorialProject(id: string): { name: string; scripts: Node[] } | null {
   const tutorial = TUTORIALS.find((item) => item.id === id);

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { useWallet } from "@/hooks/use-wallet";
 import { supabase } from "@/integrations/supabase/client";
+import { NotificationBell } from "@/components/Notifications";
 import logo from "@/assets/logo.png";
 
 const NAV = [["/", "Hub"], ["/posts", "Posts"], ["/editor", "Code"], ["/schematic", "Schematics"], ["/roads", "Roads"], ["/forge", "Forge"], ["/ai", "AI"], ["/photos", "Photos"], ["/stickers", "Stickers"], ["/shop", "Shop"], ["/chat", "Chat"]] as const;
@@ -30,12 +31,13 @@ export function SiteHeader() {
       <div className="flex items-center gap-2">
         {user ? (
           <>
+            <NotificationBell />
             {wallet && (
               <Link to="/shop" className="rounded-full bg-amber/15 px-3 py-1 text-xs font-bold text-amber" title="ULTRACOINS and daily streak">
                 🪙 {wallet.coins} · 🔥 {wallet.streak}
               </Link>
             )}
-            <Link to="/account" className="text-xs text-steel hover:text-bright">{profile?.username ?? user.email}</Link>
+            <Link to="/profile/$userId" params={{ userId: user.id }} className="text-xs text-steel hover:text-bright">{profile?.username ?? user.email}</Link>
             {isOwner && <span className="rounded-full bg-amber/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber ring-1 ring-inset ring-amber/40">★ Owner</span>}
             <button onClick={() => supabase.auth.signOut()} className="btn-ghost rounded-lg px-3 py-2 text-xs">Sign out</button>
           </>

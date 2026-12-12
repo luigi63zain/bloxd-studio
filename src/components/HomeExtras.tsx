@@ -75,7 +75,7 @@ export function OnlineNow() {
         {list.length === 0 && <p className="text-xs text-steel">Nobody yet — sign in to show up here.</p>}
         {list.map((o) => (
           <div key={o.user_id} className="flex items-center justify-between">
-            <UserName name={o.username} color={o.name_color} badge={o.badge} rank={o.rank} />
+            <UserName userId={o.user_id} name={o.username} color={o.name_color} badge={o.badge} rank={o.rank} />
             {o.streak > 0 && <span className="text-xs text-amber">🔥 {o.streak}</span>}
           </div>
         ))}

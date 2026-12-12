@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Glows, SiteHeader } from "@/components/SiteHeader";
+import { UserName } from "@/components/UserName";
 import { LinkText } from "@/components/LinkText";
 import { ReactionBar, type Reaction } from "@/components/Reactions";
 import { supabase } from "@/integrations/supabase/client";
@@ -148,7 +149,7 @@ function ChatPage() {
               <div className="mb-2 text-[11px] uppercase tracking-widest text-steel">Requests</div>
               {incoming.map((f) => (
                 <div key={f.id} className="float-in mb-1 flex items-center gap-1 text-xs">
-                  <span className="flex-1 truncate">{names[f.requester] ?? "player"}</span>
+                  <span className="flex-1 truncate"><UserName userId={f.requester} name={names[f.requester] ?? "player"} /></span>
                   <button onClick={async () => { await supabase.from("friendships").update({ status: "accepted" }).eq("id", f.id); void loadFriends(); }} className="rounded-md bg-mint/20 px-2 py-1 text-mint">Accept</button>
                   <button onClick={async () => { await supabase.from("friendships").delete().eq("id", f.id); void loadFriends(); }} className="rounded-md px-2 py-1 text-steel hover:text-coral">✕</button>
                 </div>
@@ -159,19 +160,19 @@ function ChatPage() {
             <div className="mb-2 text-[11px] uppercase tracking-widest text-steel">Friends</div>
             {friends.length === 0 && <p className="text-xs text-steel">No friends yet — add someone by username.</p>}
             {friends.map((id) => (
-              <button key={id} onClick={() => setActive(id)} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm ${active === id ? "bg-bright/15 text-bright" : "hover:bg-accent"}`}>
-                <span className="grid size-6 place-items-center rounded-md bg-grape/30 text-[11px] font-bold">{(names[id] ?? "?")[0]?.toUpperCase()}</span>
-                <span className="flex-1 truncate">{names[id] ?? "player"}</span>
+              <div key={id} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm ${active === id ? "bg-bright/15 text-bright" : "hover:bg-accent"}`}>
+                <Link to="/profile/$userId" params={{ userId: id }} aria-label={`${names[id] ?? "player"}'s profile picture`} className="grid size-6 place-items-center rounded-md bg-grape/30 text-[11px] font-bold">{(names[id] ?? "?")[0]?.toUpperCase()}</Link>
+                <span className="min-w-0 flex-1 truncate"><UserName userId={id} name={names[id] ?? "player"} /></span><button onClick={() => setActive(id)} className="text-xs text-bright">Chat</button>
                 {!!unread[id] && <span className="rounded-full bg-coral px-1.5 text-[10px] font-bold text-ink">{unread[id]}</span>}
-              </button>
+              </div>
             ))}
-            {outgoing.map((f) => <div key={f.id} className="px-3 py-1 text-xs text-steel">{names[f.addressee] ?? "player"} · pending</div>)}
+            {outgoing.map((f) => <div key={f.id} className="px-3 py-1 text-xs text-steel"><UserName userId={f.addressee} name={names[f.addressee] ?? "player"} /> · pending</div>)}
           </div>
         </aside>
 
         <section className="glass flex h-[70vh] flex-col rounded-2xl">
           <header className="flex items-center gap-2 border-b border-border px-5 py-3">
-            <h1 className="mr-auto font-display text-lg font-extrabold">{active ? names[active] ?? "Friend" : "🌍 World chat"}</h1>
+            <h1 className="mr-auto font-display text-lg font-extrabold">{active ? <UserName userId={active} name={names[active] ?? "Friend"} /> : "🌍 World chat"}</h1>
             {active && (
               <>
                 <button onClick={playBloxd} className="btn-voxel rounded-lg px-3 py-2 text-xs">▶ Play bloxd</button>
@@ -187,7 +188,7 @@ function ChatPage() {
             {msgs.map((m) => (
               <div key={m.id} className="group float-in">
                 <div className="flex items-center gap-2 text-[11px] text-steel">
-                  <span className="font-bold text-foreground">{m.sender_name}</span>
+                  <UserName userId={m.sender} name={m.sender_name} />
                   {m.sender_is_owner && <span className="rounded-full bg-amber/20 px-1.5 text-[9px] font-bold uppercase text-amber">★ Owner</span>}
                   <span>{new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                   {(m.sender === user.id || isOwner) && (

@@ -20,7 +20,7 @@ import type { Wallet } from "@/lib/shop";
 type Post = { id: string; user_id: string; author: string; author_rank: string; body: string; created_at: string; sticker: StickerData | null; media_path: string | null; media_type: string | null };
 type MySticker = { id: string; name: string; pixels: string[] };
 
-export function HubPosts({ limit = 50, title = "Community posts", showMore = false }: { limit?: number; title?: string; showMore?: boolean }) {
+export function HubPosts({ limit = 50, title = "Community posts", showMore = false, authorId, postId }: { limit?: number; title?: string; showMore?: boolean; authorId?: string; postId?: string }) {
   const { user, isStaff } = useAuth();
   const generation = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -38,7 +38,10 @@ export function HubPosts({ limit = 50, title = "Community posts", showMore = fal
   const load = async () => {
     if (!user) return;
     const version = generation.current;
-    const { data } = await supabase.from("hub_posts").select("id,user_id,author,author_rank,body,created_at,sticker,media_path,media_type").order("created_at", { ascending: false }).limit(limit);
+    let query = supabase.from("hub_posts").select("id,user_id,author,author_rank,body,created_at,sticker,media_path,media_type").order("created_at", { ascending: false }).limit(limit);
+    if (authorId) query = query.eq("user_id", authorId);
+    if (postId) query = query.eq("id", postId);
+    const { data } = await query;
     const list = (data as unknown as Post[]) ?? [];
     if (version !== generation.current) return;
     setPosts(list);
@@ -63,7 +66,7 @@ export function HubPosts({ limit = 50, title = "Community posts", showMore = fal
     void supabase.from("stickers").select("id,name,pixels").order("created_at", { ascending: false }).then(({ data }) => { if (version === generation.current) setStickers((data as unknown as MySticker[]) ?? []); });
     const timer = setInterval(() => void load(), 15000);
     return () => { generation.current++; clearInterval(timer); };
-  }, [user]);
+  }, [user?.id, authorId, postId]);
 
   const post = async () => {
     if (!user) return;
@@ -102,7 +105,7 @@ export function HubPosts({ limit = 50, title = "Community posts", showMore = fal
         <h2 className="font-display text-2xl font-extrabold">{title}</h2>
         {showMore && user && <Link to="/posts" className="text-xs text-bright">See all posts →</Link>}
       </div>
-      {user ? (
+      {user && !authorId && !postId ? (
         <div className="mt-4">
           <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={1000} rows={3}
             placeholder="Share an idea, ask a question, or paste a link…" className="w-full rounded-xl bg-background/60 p-3 text-sm ring-1 ring-border outline-none" />
@@ -137,9 +140,9 @@ export function HubPosts({ limit = 50, title = "Community posts", showMore = fal
             </div>
           )}
         </div>
-      ) : (
+      ) : !user ? (
         <p className="mt-3 text-sm text-steel"><Link to="/auth" className="text-bright underline">Sign in</Link> to read and write posts.</p>
-      )}
+      ) : null}
       <div className="mt-5 space-y-3">
         {user && posts.length === 0 && <p className="text-sm text-steel">No posts yet. Be the first!</p>}
         {posts.map((p) => {
@@ -147,7 +150,7 @@ export function HubPosts({ limit = 50, title = "Community posts", showMore = fal
           return (
             <div key={p.id} className="rounded-xl bg-background/40 p-4 ring-1 ring-border">
               <div className="flex items-center gap-2 text-xs text-steel">
-                <UserName name={p.author} color={w?.name_color} badge={w?.badge} rank={p.author_rank} />
+                <UserName userId={p.user_id} name={p.author} color={w?.name_color} badge={w?.badge} rank={p.author_rank} />
                 <span>{new Date(p.created_at).toLocaleString()}</span>
                 {user && (user.id === p.user_id || isStaff) && (
                   <button onClick={() => del(p.id)} className="ml-auto hover:text-coral">Delete</button>

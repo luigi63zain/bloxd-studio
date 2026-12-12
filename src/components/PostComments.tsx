@@ -37,7 +37,7 @@ export function PostComments({ postId, me, isStaff }: { postId: string; me: stri
     <Button size="sm" variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}><MessageCircle />{count ? `${count} comment${count === 1 ? "" : "s"}` : "Comment"}</Button>
     {open && <div className="mt-2 space-y-2 border-l border-border pl-3">
       {list.map(c => <div key={c.id} className="text-sm">
-        <div className="flex items-center gap-2 text-xs text-steel"><UserName name={c.author} rank={c.author_rank} /><span>{new Date(c.created_at).toLocaleString()}</span>
+        <div className="flex items-center gap-2 text-xs text-steel"><UserName userId={c.user_id} name={c.author} rank={c.author_rank} /><span>{new Date(c.created_at).toLocaleString()}</span>
           {(c.user_id === me || isStaff) && <button onClick={() => void del(c.id)} className="ml-auto hover:text-coral">Delete</button>}</div>
         <div className="whitespace-pre-wrap break-words"><LinkText text={c.body} /></div>
       </div>)}

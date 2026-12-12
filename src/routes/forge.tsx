@@ -82,15 +82,15 @@ function Forge() {
         ) : (
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((p) => (
-              <button key={p.id} onClick={() => setOpen(p)} className="glass rounded-xl p-4 text-left transition-transform hover:-translate-y-1">
+              <div key={p.id} className="glass rounded-xl p-4 text-left transition-transform hover:-translate-y-1">
                 <div className="flex items-center justify-between">
                   <span className={`rounded-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ring-1 ring-inset ${p.kind === "code" ? "bg-amber/15 text-amber ring-amber/30" : "bg-mint/15 text-mint ring-mint/30"}`}>{p.kind}</span>
                   <span className="text-[11px] text-steel">{new Date(p.created_at).toLocaleDateString()}</span>
                 </div>
-                <h3 className="mt-2 font-display text-lg font-bold">{p.title}</h3>
-                <div className="text-xs text-foreground/70">by <UserName name={p.author} rank={p.author_rank} /></div>
+                <h3 className="mt-2 font-display text-lg font-bold"><button onClick={() => setOpen(p)} className="text-left hover:text-bright">{p.title}</button></h3>
+                <div className="text-xs text-foreground/70">by <UserName userId={p.user_id} name={p.author} rank={p.author_rank} /></div>
                 {p.description && <p className="mt-2 line-clamp-2 text-xs text-steel">{p.description}</p>}
-              </button>
+              </div>
             ))}
           </div>
         )}
@@ -159,7 +159,7 @@ function PostModal({ post, onClose }: { post: Post; onClose: () => void }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-2xl font-extrabold">{post.title}</h2>
-            <p className="text-xs text-steel">{post.kind} · by <UserName name={post.author} rank={post.author_rank} /></p>
+            <p className="text-xs text-steel">{post.kind} · by <UserName userId={post.user_id} name={post.author} rank={post.author_rank} /></p>
           </div>
           <button onClick={onClose} aria-label="Close" className="btn-ghost rounded px-2 py-1 text-xs">✕</button>
         </div>

@@ -73,6 +73,40 @@ export type Database = {
         }
         Relationships: []
       }
+      follows: {
+        Row: {
+          created_at: string
+          follower: string
+          following: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          follower: string
+          following: string
+        }
+        Update: {
+          created_at?: string
+          follower?: string
+          following?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follows_follower_fkey"
+            columns: ["follower"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "follows_following_fkey"
+            columns: ["following"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       forge_posts: {
         Row: {
           author: string
@@ -223,6 +257,62 @@ export type Database = {
           sender_rank?: string
         }
         Relationships: []
+      }
+      notifications: {
+        Row: {
+          actor: string
+          created_at: string
+          id: string
+          kind: string
+          post_id: string | null
+          read_at: string | null
+          recipient: string
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          created_at?: string
+          id?: string
+          kind: string
+          post_id?: string | null
+          read_at?: string | null
+          recipient: string
+          source_id: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          post_id?: string | null
+          read_at?: string | null
+          recipient?: string
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_actor_fkey"
+            columns: ["actor"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "notifications_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "hub_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_recipient_fkey"
+            columns: ["recipient"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
       }
       post_comments: {
         Row: {

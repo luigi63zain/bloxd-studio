@@ -15,3 +15,6 @@
 - [x] Add :bobcomparison: to custom emojis and the picker; verify it in a real post and remove the test post.
 - [x] Add four loadable block-editor tutorials and canvas-aware coding guides; verify edits and copied code.
 - [ ] Launch the free editor-demo campaign; blocked on Bloxdhub permission, finished video/caption approval and first-share date. No automated actions are running.
+- [ ] Add advanced coding tutorials and verify generated examples.
+- [ ] Add member profiles and following with clickable member names.
+- [ ] Add private reaction, comment and follow notifications and verify access rules.
